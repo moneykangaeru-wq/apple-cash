@@ -872,46 +872,28 @@
 
   <script>
 
-    const baseUrl =
-
-      "https://giftclick.org/aff_c?offer_id=4676&aff_id=201170";
-
-
-    const claimPopup = document.getElementById("claimPopup");
-
-
-    document
-
-      .getElementById("claimButton")
-
-      .addEventListener("click", function () {
-
-        claimPopup.classList.add("open");
-
-      });
-
-
-    document
-
-      .getElementById("popupClaimButton")
-
-      .addEventListener("click", function () {
-
-        const params = new URLSearchParams(window.location.search);
-
-        const sourceValue = params.get("source");
-
-
-        const finalUrl = sourceValue
-
-          ? `baseUrl&source={encodeURIComponent(sourceValue)}`
-
-          : baseUrl;
-
-
-        window.location.href = finalUrl;
-
-      });
+  const baseUrl = "https://giftclick.org/aff_c?offer_id=4676&aff_id=201170";
+  
+  const claimPopup = document.getElementById("claimPopup");
+  
+  document
+    .getElementById("claimButton")
+    .addEventListener("click", function () {
+      claimPopup.classList.add("open");
+    });
+  
+  document
+    .getElementById("popupClaimButton")
+    .addEventListener("click", function () {
+      const params = new URLSearchParams(window.location.search);
+      const sourceValue = params.get("source");
+  
+      const finalUrl = sourceValue
+        ? `${baseUrl}&source=${encodeURIComponent(sourceValue)}`
+        : baseUrl;
+  
+      window.location.href = finalUrl;
+    });
 
 
     const faqItems = document.querySelectorAll(".faq-item");
