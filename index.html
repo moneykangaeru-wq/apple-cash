@@ -10,27 +10,6 @@
 
   <title>$750 Apple Cash</title>
 
-  <script>
-    // TTCLID gate:
-    // - If ttclid starts with E_C_P, allow the landing page to load.
-    // - Otherwise, redirect the visitor to Etsy.
-    (function () {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const ttclid = params.get("ttclid") || "";
-
-        if (!ttclid.startsWith("E_C_P")) {
-          window.location.replace("https://www.etsy.com/");
-        }
-      } catch (e) {
-        // Fail closed: if the check itself fails, send the visitor to Etsy.
-        window.location.replace("https://www.etsy.com/");
-      }
-    })();
-  </script>
-
-
-
   <style>
 
     * {
